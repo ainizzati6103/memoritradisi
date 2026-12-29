@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Metadata guide | Memori Tradisi</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Page metadata: describes this web page -->
+  <meta name="description" content="Explains the descriptive, technical and preservation metadata used in the item records.">
+  <meta name="keywords" content="Dublin Core, PREMIS, metadata, web archive">
+  <meta name="author" content="Memori Tradisi project team">
+  <meta name="date" content="2026-12-29">
+  <meta name="robots" content="noindex, noarchive">
+  <!-- Dublin Core metadata: describes this part of the repository -->
+  <link rel="schema.DC" href="http://purl.org/dc/elements/1.1/">
+  <meta name="DC.title" content="Metadata guide">
+  <meta name="DC.creator" content="Memori Tradisi project team">
+  <meta name="DC.subject" content="merisik; meminang; Malay engagement customs; web archive">
+  <meta name="DC.description" content="Explains the descriptive, technical and preservation metadata used in the item records.">
+  <meta name="DC.date" content="2026-12-29">
+  <meta name="DC.type" content="Text">
+  <meta name="DC.format" content="text/html">
+  <meta name="DC.identifier" content="MT-METADATA">
+  <meta name="DC.language" content="en">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="brand" href="index.html"><svg class="fl" viewBox="-40 -40 80 80" aria-hidden="true"><path transform="rotate(0)" d="M0-8C-10-17-8-28 0-36 8-28 10-17 0-8Z"/><path transform="rotate(45)" d="M0-8C-10-17-8-28 0-36 8-28 10-17 0-8Z"/><path transform="rotate(90)" d="M0-8C-10-17-8-28 0-36 8-28 10-17 0-8Z"/><path transform="rotate(135)" d="M0-8C-10-17-8-28 0-36 8-28 10-17 0-8Z"/><path transform="rotate(180)" d="M0-8C-10-17-8-28 0-36 8-28 10-17 0-8Z"/><path transform="rotate(225)" d="M0-8C-10-17-8-28 0-36 8-28 10-17 0-8Z"/><path transform="rotate(270)" d="M0-8C-10-17-8-28 0-36 8-28 10-17 0-8Z"/><path transform="rotate(315)" d="M0-8C-10-17-8-28 0-36 8-28 10-17 0-8Z"/><circle r="4"/></svg><span><b>Memori Tradisi</b>Traditional Engagement Ceremonies</span></a>
+<nav aria-label="Main"><a href="index.html">Home</a><a href="collection.html">Collection</a><details><summary>Browse by stage <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div><a href="collection.html#stage-merisik">Merisik</a><a href="collection.html#stage-meminang">Meminang</a><a href="collection.html#stage-hantaran">Hantaran</a><a href="collection.html#stage-bertunang">Bertunang</a></div></details><details><summary class="on">Archive records <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div><a href="capture-log.html">Capture log</a><a href="database.html">Database and ERD</a><a href="metadata.html" aria-current=page>Metadata guide</a><a href="preservation.html">Preservation</a></div></details><a href="about.html">About</a></nav>
+<a class="btn gold" href="collection.html">Search archive <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div></header>
+<main id="main">
+<div class="band"><div class="wrap"><h1>Metadata guide</h1><p class="lead">Each item page carries two sets of tags in its HTML head. One describes the web page you are reading. The other describes the archived source.</p></div></div><div class="wrap page">
+<div class="three"><section class="panel"><h2>Descriptive</h2><p>Helps you find an item and tell it apart from others: title, creator, place, subject and original URL.</p></section><section class="panel"><h2>Technical</h2><p>Says what the saved file is: format, size, dimensions and file name.</p></section><section class="panel"><h2>Preservation</h2><p>Shows when and how the copy was made and whether it has changed: capture time, tool and checksum.</p></section></div>
+<section class="panel"><h2>Tags in the item records</h2><div class="scroll"><table><thead><tr><th class="name">Tag</th><th>Meaning</th><th>Database field</th><th>Role</th></tr></thead><tbody><tr><td class="name"><code>DC.title</code></td><td>Name of the original source</td><td>item.title</td><td>Descriptive</td></tr><tr><td class="name"><code>DC.creator</code></td><td>Person or body that wrote it</td><td>item.creator</td><td>Descriptive</td></tr><tr><td class="name"><code>DC.publisher</code></td><td>Website or organization that published it</td><td>publisher.name</td><td>Descriptive</td></tr><tr><td class="name"><code>DC.date</code></td><td>Date of publication, where stated</td><td>item.date_iso</td><td>Descriptive</td></tr><tr><td class="name"><code>DC.subject</code></td><td>Search terms chosen by the team</td><td>subject.term</td><td>Descriptive</td></tr><tr><td class="name"><code>DC.description</code></td><td>Summary in the team's words</td><td>item.description</td><td>Descriptive</td></tr><tr><td class="name"><code>DC.type</code></td><td>General nature of the source</td><td>item.dc_type</td><td>Descriptive</td></tr><tr><td class="name"><code>DC.language</code></td><td>Language of the source</td><td>item.language</td><td>Descriptive</td></tr><tr><td class="name"><code>DC.coverage</code></td><td>Place the source is about</td><td>place.name</td><td>Descriptive</td></tr><tr><td class="name"><code>DC.source</code></td><td>Original URL as selected</td><td>source.original_url</td><td>Descriptive</td></tr><tr><td class="name"><code>DC.rights</code></td><td>Owner and terms of use</td><td>item.rights</td><td>Descriptive</td></tr><tr><td class="name"><code>DC.identifier</code></td><td>Item number</td><td>item.item_id</td><td>Descriptive</td></tr><tr><td class="name"><code>DC.format</code></td><td>Format of the preserved copy</td><td>preserved_file.mime_type</td><td>Technical</td></tr><tr><td class="name"><code>DCTERMS.extent</code></td><td>File size</td><td>preserved_file.size_bytes</td><td>Technical</td></tr><tr><td class="name"><code>MT.dimensions</code></td><td>Width and height</td><td>preserved_file.width_px, height_px</td><td>Technical</td></tr><tr><td class="name"><code>MT.fileName</code></td><td>Name of the preserved file</td><td>preserved_file.file_name</td><td>Technical</td></tr><tr><td class="name"><code>DCTERMS.dateAccepted</code></td><td>Date and time of capture</td><td>capture.capture_date, capture_time</td><td>Preservation</td></tr><tr><td class="name"><code>PREMIS.messageDigestAlgorithm</code></td><td>Method used for the checksum</td><td>Fixed value, SHA-256</td><td>Preservation</td></tr><tr><td class="name"><code>PREMIS.messageDigest</code></td><td>Checksum of the file</td><td>preserved_file.sha256</td><td>Preservation</td></tr><tr><td class="name"><code>PREMIS.eventType</code></td><td>Preservation event recorded</td><td>Fixed value, capture</td><td>Preservation</td></tr><tr><td class="name"><code>MT.captureTool</code></td><td>Tool that made the copy</td><td>capture.tool</td><td>Preservation</td></tr><tr><td class="name"><code>MT.preservationStatus</code></td><td>What is held and what is pending</td><td>Set when the page is built</td><td>Preservation</td></tr><tr><td class="name"><code>MT.resolvedUrl</code></td><td>Address reached after a redirect</td><td>source.resolved_url</td><td>Preservation</td></tr></tbody></table></div><p>Tags and item numbers that begin with MT, for Memori Tradisi, are local names made for this project. Tags that begin with PREMIS borrow terms from the PREMIS Data Dictionary, but the site does not produce a full PREMIS record.</p></section>
+<section class="panel"><h2>Example from item MT-005</h2><pre><code>&lt;meta name=&quot;DC.title&quot; content=&quot;RM50,000 engagement 'cake' [NSTTV]&quot;&gt;
+&lt;meta name=&quot;DC.publisher&quot; content=&quot;New Straits Times&quot;&gt;
+&lt;meta name=&quot;DC.source&quot; content=&quot;https://www.nst.com.my/news/nation/2024/03/1020370/rm50000-engagement-cake-nsttv&quot;&gt;
+&lt;meta name=&quot;DCTERMS.extent&quot; content=&quot;164455 bytes&quot;&gt;
+&lt;meta name=&quot;DCTERMS.dateAccepted&quot; content=&quot;2026-12-25T20:00:49+08:00&quot;&gt;
+&lt;meta name=&quot;PREMIS.messageDigestAlgorithm&quot; content=&quot;SHA-256&quot;&gt;
+&lt;meta name=&quot;PREMIS.messageDigest&quot; content=&quot;4e61a0ccce277458ecb3828eb6050bfe753ceae2784138fc96dec9ea3c1efba7&quot;&gt;
+&lt;meta name=&quot;MT.captureTool&quot; content=&quot;Cloud Chrome browser, viewport image&quot;&gt;</code></pre></section></div>
+</main>
+<footer><div class="wrap"><p class="copy">&copy; 2026 Memori Tradisi Web Archive. All rights reserved.<small>Archived pages and photographs remain the property of their respective owners and are used for educational purposes only.</small></p></div></footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
