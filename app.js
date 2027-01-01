@@ -21,6 +21,10 @@
     subjects: DB.item_subject.filter(x => x.item_id === i.item_id).map(x => subject.get(x.subject_id).term)
   }));
 
+  // Videos use the same fields, so the filters and search treat them like items.
+  const videos = VIDEOS.map(v => ({ ...v, year: +v.iso.slice(0, 4), 'Source type': ['Video'], Format: ['Video'], subjects: ['video', 'audiovisual'] }));
+  const all = items.concat(videos);
+
   const home = $('homesearch');
   if (home) home.addEventListener('submit', ev => { ev.preventDefault(); location.href = 'collection.html#q-' + encodeURIComponent($('hq').value.trim()); });
 
@@ -28,30 +32,22 @@
   const steps = $('steps');
   if (steps) {
     const show = a => {
-      const s = stage.get(+a.dataset.s), list = items.filter(i => i.Stage.includes(s.name));
+      const s = stage.get(+a.dataset.s), list = all.filter(i => i.Stage.includes(s.name));
       [...steps.children].forEach(x => x.classList.toggle('on', x === a));
       $('stagebox').hidden = false;
-      $('stagebox').innerHTML = `<div><b>${s.name}</b><p>${esc(s.description)}</p><a class="btn" href="collection.html#stage-${s.name.toLowerCase()}">See ${list.length} items</a></div><ul>${list.slice(0, 4).map(i => `<li><a href="${i.id.toLowerCase()}.html">${esc(i.title)}</a><span>${esc(i.publisher)}</span></li>`).join('')}</ul>`;
+      $('stagebox').innerHTML = `<div><b>${s.name}</b><p>${esc(s.description)}</p><a class="btn" href="collection.html#stage-${s.name.toLowerCase()}">See ${list.length} records</a></div><ul>${list.slice(0, 4).map(i => `<li><a href="${i.id.toLowerCase()}.html">${esc(i.title)}</a><span>${esc(i.publisher)}</span></li>`).join('')}</ul>`;
     };
     steps.addEventListener('click', ev => { const a = ev.target.closest('a'); if (a) { ev.preventDefault(); show(a); } });
     show(steps.children[0]);
   }
-
-  // Videos: load the YouTube player only when a picture is chosen, so the page stays light.
-  document.querySelectorAll('.vbox button').forEach(b => b.addEventListener('click', () => {
-    const box = b.parentElement;
-    if (location.protocol === 'file:') { b.outerHTML = '<p>YouTube does not play inside a page opened from a folder. Open the published site to watch this video.</p>'; return; }
-    box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.v}?autoplay=1&rel=0&playsinline=1" title="${esc(b.dataset.t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
-  }));
-  document.querySelectorAll('.vbox img').forEach(i => i.addEventListener('error', () => i.remove()));
 
   const box = $('results');
   if (box) {
     const q = $('q'), y1 = $('y1'), y2 = $('y2'), sort = $('sort');
     const FACETS = ['Stage', 'Country', 'Source type', 'Format'];
     const on = Object.fromEntries(FACETS.map(f => [f, new Set()]));
-    const values = f => f === 'Stage' ? DB.stage.map(s => s.name) : [...new Set(items.flatMap(i => i[f]))].sort();
-    const years = [...new Set(items.map(i => i.year).filter(Boolean))].sort();
+    const values = f => f === 'Stage' ? DB.stage.map(s => s.name) : [...new Set(all.flatMap(i => i[f]))].sort();
+    const years = [...new Set(all.map(i => i.year).filter(Boolean))].sort();
     y1.innerHTML = '<option value="">Any</option>' + years.map(y => `<option>${y}</option>`).join('');
     y2.innerHTML = y1.innerHTML;
     $('facets').innerHTML = FACETS.map((f, a) => `<fieldset><legend>${f}</legend>${values(f).map((v, b) => `<label><input type="checkbox" id="f${a}-${b}" data-f="${f}" value="${esc(v)}"><span>${esc(v)}</span><em></em></label>`).join('')}</fieldset>`).join('');
@@ -75,13 +71,13 @@
       new: (a, b) => b.iso.localeCompare(a.iso), old: (a, b) => (a.iso || '9').localeCompare(b.iso || '9')
     };
     const draw = () => {
-      const hit = items.filter(i => match(i)).sort(ORDER[sort.value]);
-      box.innerHTML = hit.map(i => `<a class="card" href="${i.id.toLowerCase()}.html"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='397'/%3E" style="background:url(previews.webp) ${(+i.id.slice(3) - 1) % 5 * 25}% ${Math.floor((+i.id.slice(3) - 1) / 5) * 20}%/500% 600%" width="640" height="397" loading="lazy" alt=""><span class="meta">${i.id} · ${esc(i['Source type'][0])}</span><b>${mark(i.title)}</b><p>${mark(i.desc)}</p><span class="by">${mark(i.publisher)} · ${mark(i.date === 'n.d.' ? 'No date' : i.date)}<br>${mark(i.place)}</span><span class="tags">${i.Stage.map(s => `<i>${s}</i>`).join('')}</span></a>`).join('');
-      $('count').textContent = `${hit.length} of ${items.length} items`;
+      const hit = all.filter(i => match(i)).sort(ORDER[sort.value]);
+      box.innerHTML = hit.map(i => i.yt ? `<article class="card"><div class="vbox"><button type="button" data-v="${i.yt}" data-t="${esc(i.title)}" aria-label="Play ${esc(i.title)}"><img src="https://i.ytimg.com/vi/${i.yt}/hqdefault.jpg" alt="" loading="lazy"><svg class="play" viewBox="0 0 68 48" aria-hidden="true"><rect width="68" height="48" rx="12"/><path d="M27 14v20l18-10Z"/></svg><em>${i.dur}</em></button></div><span class="meta">${i.id} · Video</span><b>${mark(i.title)}</b><p>${mark(i.desc)}</p><span class="by">${mark(i.creator)} · ${mark(i.date)}<br>${mark(i.place)}</span><span class="tags">${i.Stage.map(s => `<i>${s}</i>`).join('')}</span></article>` : `<a class="card" href="${i.id.toLowerCase()}.html"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='397'/%3E" style="background:url(previews.webp) ${(+i.id.slice(3) - 1) % 5 * 25}% ${Math.floor((+i.id.slice(3) - 1) / 5) * 20}%/500% 600%" width="640" height="397" loading="lazy" alt=""><span class="meta">${i.id} · ${esc(i['Source type'][0])}</span><b>${mark(i.title)}</b><p>${mark(i.desc)}</p><span class="by">${mark(i.publisher)} · ${mark(i.date === 'n.d.' ? 'No date' : i.date)}<br>${mark(i.place)}</span><span class="tags">${i.Stage.map(s => `<i>${s}</i>`).join('')}</span></a>`).join('');
+      $('count').textContent = `${hit.length} of ${all.length} records`;
       $('none').hidden = hit.length > 0;
       $('qx').hidden = !q.value;
       boxes.forEach(c => {
-        const n = items.filter(i => match(i, c.dataset.f) && i[c.dataset.f].includes(c.value)).length;
+        const n = all.filter(i => match(i, c.dataset.f) && i[c.dataset.f].includes(c.value)).length;
         c.checked = on[c.dataset.f].has(c.value);
         c.closest('label').classList.toggle('zero', !n);
         c.parentElement.lastElementChild.textContent = n;
@@ -90,6 +86,13 @@
       if (y1.value || y2.value) act.push(['year', `${y1.value || 'Any'} to ${y2.value || 'any'}`]);
       $('chips').innerHTML = act.map(([f, v]) => `<button type="button" data-f="${f}" data-v="${esc(v)}" aria-label="Remove ${esc(v)}">${esc(v)} ${icon('<path d="M6 6l12 12M18 6 6 18"/>')}</button>`).join('') + (act.length ? '<button type="button" data-f="all" class="all">Clear filters</button>' : '');
     };
+    // Load the YouTube player only when a picture is chosen, so the page stays light.
+    box.addEventListener('click', ev => {
+      const b = ev.target.closest('.vbox button'); if (!b) return;
+      b.parentElement.innerHTML = location.protocol === 'file:' ? '<p>YouTube does not play inside a page opened from a folder. Open the published site to watch this video.</p>'
+        : `<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.v}?autoplay=1&rel=0&playsinline=1" title="${esc(b.dataset.t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+    });
+    box.addEventListener('error', ev => { if (ev.target.closest('.vbox')) ev.target.remove(); }, true);
     const clear = () => { FACETS.forEach(f => on[f].clear()); y1.value = y2.value = ''; };
     $('chips').addEventListener('click', ev => {
       const b = ev.target.closest('button'); if (!b) return;
