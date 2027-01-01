@@ -37,6 +37,14 @@
     show(steps.children[0]);
   }
 
+  // Videos: load the YouTube player only when a picture is chosen, so the page stays light.
+  document.querySelectorAll('.vbox button').forEach(b => b.addEventListener('click', () => {
+    const box = b.parentElement;
+    if (location.protocol === 'file:') { b.outerHTML = '<p>YouTube does not play inside a page opened from a folder. Open the published site to watch this video.</p>'; return; }
+    box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.v}?autoplay=1&rel=0&playsinline=1" title="${esc(b.dataset.t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+  }));
+  document.querySelectorAll('.vbox img').forEach(i => i.addEventListener('error', () => i.remove()));
+
   const box = $('results');
   if (box) {
     const q = $('q'), y1 = $('y1'), y2 = $('y2'), sort = $('sort');
